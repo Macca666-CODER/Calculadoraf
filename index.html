@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <title>Calculadora Financiera | Max Capital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Inicio">
+            <span class="brand-mark">M</span>
+            <span>MAX <b>CAPITAL</b></span>
+        </a>
+        <div class="status"><span></span> Herramienta financiera</div>
+    </header>
+
+    <main class="app-shell">
+        <aside class="sidebar">
+            <p class="sidebar-label">CALCULADORAS</p>
+            <nav class="calc-nav" aria-label="Tipos de cálculo">
+                <button class="nav-item active" type="button" data-mode="compound">
+                    <span class="nav-icon">↗</span><span><b>Interés compuesto</b><small>Inversión a largo
+                            plazo</small></span>
+                </button>
+                <button class="nav-item" type="button" data-mode="loan">
+                    <span class="nav-icon">§</span><span><b>Préstamo</b><small>Cuota y amortización</small></span>
+                </button>
+                <button class="nav-item" type="button" data-mode="simple">
+                    <span class="nav-icon">%</span><span><b>Interés simple</b><small>Rentabilidad básica</small></span>
+                </button>
+                <button class="nav-item" type="button" data-mode="budget">
+                    <span class="nav-icon">◫</span><span><b>Presupuesto</b><small>Ingresos y gastos</small></span>
+                </button>
+            </nav>
+
+            <div class="tip-card">
+                <span>TIP FINANCIERO</span>
+                <p>El tiempo es el principal aliado de una inversión.</p>
+            </div>
+        </aside>
+
+        <section class="workspace">
+            <div class="workspace-head">
+                <div>
+                    <p class="eyebrow">ANÁLISIS FINANCIERO</p>
+                    <h1 id="calculatorTitle">Interés compuesto</h1>
+                </div>
+                <button class="reset-button" id="resetButton" type="button">↻ Restablecer</button>
+            </div>
+
+            <div class="content-grid">
+                <form class="input-panel" id="calculatorForm">
+                    <div id="compoundFields" class="fields active">
+                        <label>Capital inicial
+                            <div class="input-wrap"><span>$</span><input id="initial" type="number" min="0" step="100"
+                                    value="10000000"></div>
+                        </label>
+                        <label>Aportación mensual
+                            <div class="input-wrap"><span>$</span><input id="monthly" type="number" min="0" step="100"
+                                    value="500000"></div>
+                        </label>
+                        <div class="field-row">
+                            <label>Tasa anual
+                                <div class="input-wrap"><input id="rate" type="number" min="0" step="0.1"
+                                        value="12"><span>%</span></div>
+                            </label>
+                            <label>Periodo
+                                <div class="input-wrap"><input id="years" type="number" min="1" step="1"
+                                        value="10"><span>Años</span></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="loanFields" class="fields">
+                        <label>Valor del préstamo
+                            <div class="input-wrap"><span>$</span><input id="loanAmount" type="number" min="0"
+                                    step="100" value="50000000"></div>
+                        </label>
+                        <div class="field-row">
+                            <label>Tasa anual
+                                <div class="input-wrap"><input id="loanRate" type="number" min="0" step="0.1"
+                                        value="18"><span>%</span></div>
+                            </label>
+                            <label>Plazo
+                                <div class="input-wrap"><input id="loanYears" type="number" min="1" step="1"
+                                        value="5"><span>Años</span></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="simpleFields" class="fields">
+                        <label>Capital inicial
+                            <div class="input-wrap"><span>$</span><input id="simplePrincipal" type="number" min="0"
+                                    step="100" value="5000000"></div>
+                        </label>
+                        <div class="field-row">
+                            <label>Tasa anual
+                                <div class="input-wrap"><input id="simpleRate" type="number" min="0" step="0.1"
+                                        value="8"><span>%</span></div>
+                            </label>
+                            <label>Periodo
+                                <div class="input-wrap"><input id="simpleYears" type="number" min="1" step="1"
+                                        value="3"><span>Años</span></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="budgetFields" class="fields">
+                        <label>Ingresos mensuales
+                            <div class="input-wrap"><span>$</span><input id="income" type="number" min="0" step="100"
+                                    value="5000000"></div>
+                        </label>
+                        <label>Gastos fijos
+                            <div class="input-wrap"><span>$</span><input id="fixedExpenses" type="number" min="0"
+                                    step="100" value="2200000"></div>
+                        </label>
+                        <label>Gastos variables
+                            <div class="input-wrap"><span>$</span><input id="variableExpenses" type="number" min="0"
+                                    step="100" value="900000"></div>
+                        </label>
+                    </div>
+
+                    <button class="calculate-button" type="submit">Calcular resultado <span>→</span></button>
+                </form>
+
+                <section class="results-panel" aria-live="polite">
+                    <div class="result-primary">
+                        <p id="resultLabel">Capital proyectado</p>
+                        <strong id="mainResult">$0</strong>
+                        <span id="resultBadge">Resultado</span>
+                    </div>
+
+                    <div class="metric-grid">
+                        <article>
+                            <p id="metricOneLabel">Capital aportado</p><strong id="metricOne">$0</strong>
+                        </article>
+                        <article>
+                            <p id="metricTwoLabel">Intereses</p><strong id="metricTwo">$0</strong>
+                        </article>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-head"><span>EVOLUCIÓN</span><span id="chartPeriod">10 AÑOS</span></div>
+                        <div class="chart-wrap"><canvas id="growthChart" role="img"
+                                aria-label="Gráfico de evolución financiera"></canvas></div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
